@@ -19,8 +19,8 @@ class DatasetImpl(Dataset):
 
     @property
     def input_ids(self):
-        return self._input_ids
+        pass
 
     @input_ids.setter
     def input_ids(self, value):
-        self._input_ids = value
+        pass

@@ -37,9 +37,4 @@ class ByT5Model(nn.Module):
         Returns:
             The output text in greek
         """
-        self.model.eval()
-        tokenized_text = self.tokenizer(text, return_tensors="pt").input_ids
-
-        output = self.model.generate(tokenized_text.to(self.device), max_length=10000)
-
-        return self.tokenizer.decode(output[0], skip_special_tokens=True)
+        pass

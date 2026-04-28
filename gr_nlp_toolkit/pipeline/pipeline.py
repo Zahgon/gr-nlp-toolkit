@@ -40,12 +40,7 @@ def get_device_name() -> Literal["mps", "cuda", "cpu"]:
         >>> get_device_name()
         'cpu'
     """
-    if torch.cuda.is_available():
-        return "cuda"
-    elif torch.backends.mps.is_available():
-        return "mps"
-    else:
-        return "cpu"
+    pass
 
 
 class Pipeline:
@@ -136,7 +131,7 @@ if __name__ == "__main__":
    
     txts = ["Uparxoun autoi pou kerdizoun apo mia katastash kai autoi pou hanoun",
             "o volos kai h larisa einai poleis ths thessalias",
-            "Η Αθήνα είναι η μεγαλύτερη πόλη της Ελλάδας"]
+            "Î— Î‘Î¸Î®Î½Î± ÎµÎ¯Î½Î±Î¹ Î· Î¼ÎµÎ³Î±Î»Ï�Ï„ÎµÏ�Î· Ï€ÏŒÎ»Î· Ï„Î·Ï‚ Î•Î»Î»Î¬Î´Î±Ï‚"]
 
     for txt in txts:
 

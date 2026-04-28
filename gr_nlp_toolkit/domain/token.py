@@ -44,82 +44,82 @@ class Token:
         """
         The text
         """
-        return self._text
+        pass
 
     @text.setter
     def text(self, value):
-        self._text = value
+        pass
 
     @property
     def subwords(self):
         """
         A list with Token's subwords
         """
-        return self._subwords
+        pass
 
     @subwords.setter
     def subwords(self, value):
-        self._subwords = value
+        pass
 
     @property
     def ids(self):
-        return self._ids
+        pass
 
     @ids.setter
     def ids(self, value):
-        self._ids = value
+        pass
 
     @property
     def ner(self):
         """
         The Named Entity
         """
-        return self._ner
+        pass
 
     @ner.setter
     def ner(self, value):
-        self._ner = value
+        pass
 
     @property
     def upos(self):
         """
         The universal pos tag
         """
-        return self._upos
+        pass
 
     @upos.setter
     def upos(self, value):
-        self._upos = value
+        pass
 
     @property
     def feats(self):
         """
         The universal morphological features
         """
-        return self._feats
+        pass
 
     @feats.setter
     def feats(self, value):
-        self._feats = value
+        pass
 
     @property
     def head(self):
         """
         The dependant word index in the sentence
         """
-        return self._head
+        pass
 
     @head.setter
     def head(self, value):
-        self._head = value
+        pass
 
     @property
     def deprel(self):
         """
         The label of the relation between the specific word and the dependant one
         """
-        return self._deprel
+        pass
 
     @deprel.setter
     def deprel(self, value):
-        self._deprel = value
+        pass

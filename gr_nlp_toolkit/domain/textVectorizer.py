@@ -41,33 +41,7 @@ class TextVectorizer:
             corpus (str): A list of sentences as strings.
             max_size (int): The max size of words that can be encoded, excluding codes for <s> & OOV tokens.
         """
-        counts = Counter()
-        self.vocab["<pad>"] = 0
-        self.idx2token.append("<pad>")
-        idx = 1
-        if self.mode == "word":
-            # In the case of words, we remove punctuation and split on whitespaces
-            for line in corpus:
-                # Remove punctuation
-                line = line.translate(str.maketrans("", "", string.punctuation))
-                # Split the line in whitespaces to get the words
-                tokens = line.split()
-                # Update counts
-                counts.update(tokens)
-        # mode == "char"
-        else:
-            # Here we do not do any regularization, and split on every character.
-            for line in corpus:
-                tokens = [char for char in line]
-                counts.update(tokens)
-        # Add the most frequent tokens to the vocabulary.
-        for (name, count) in counts.most_common(max_size):
-            self.vocab[name] = idx
-            self.idx2token.append(name)
-            idx += 1
-        # Add [SOS] token.
-        self.vocab["<s>"] = idx
-        self.idx2token.append("<s>")
+        pass
 
 
 
@@ -82,49 +56,7 @@ class TextVectorizer:
         Returns:
             dataset (GreekDataset): List of pairs of torch.LongTensor objects
         """
-        # We start by tokenizing the corpus.
-        tokenized_dataset = []
-        for line in corpus:
-            if self.mode == "word":
-                # Strip punctuation and split on whitespaces.
-                tokens = line.translate(str.maketrans("", "", string.punctuation)).split()
-            else:
-                # No regularization applied for characters.
-                tokens = [char for char in line]
-            # Also find the length of the longest sequence, taking into account the addition of a [SOS]/[EOS] symbol.
-            tokenized_dataset.append(tokens)
-        # Make source & target sentences and encode them based on the dictionary.
-        source_vecs, target_vecs = [], []
-        for sequence in tokenized_dataset:
-            # Ignore strings that may be reduced to empty after stripping punctuation & whitespaces
-            # (only happens if mode == "word")
-            if not sequence:
-                continue
-            # Initialize source vectorized sentence with <s> token.
-            source_vector = [self.vocab["<s>"]]
-            target_vector = []
-            for idx in range(len(sequence)-1):
-                source_vector.append(self.vocab.get(sequence[idx], len(self.vocab)))
-                target_vector.append(self.vocab.get(sequence[idx], len(self.vocab)))
-            target_vector.append(self.vocab.get(sequence[-1], len(self.vocab)))
-            # Add to sources/targets.
-            source_vecs.append(source_vector)
-            target_vecs.append(target_vector)
-
-        """# Get the length for each sequence in the data
-        source_lengths = torch.LongTensor(list(map(len, source_vecs)))
-        target_lengths = torch.LongTensor(list(map(len, target_vecs)))"""
-        # Convert data to LongTensors.
-        for i in range(len(source_vecs)):
-            source_vecs[i] = torch.LongTensor(source_vecs[i])
-            target_vecs[i] = torch.LongTensor(target_vecs[i])
-        # Pad & Sort sequences
-        source_tensors = nn.utils.rnn.pad_sequence(source_vecs, batch_first=True)
-        target_tensors = nn.utils.rnn.pad_sequence(target_vecs, batch_first=True)
-        # Create Dataset object
-        dataset = GreekDataset(source_tensors, target_tensors)
-        # Return the Dataset & the sequence lengths (to be used for packing)
-        return dataset
+        pass
 
     def split_sequence(self, sequence):
         """
@@ -136,12 +68,7 @@ class TextVectorizer:
         Returns:
             sequence (str): The sentence split based on the tokenization mode.
         """
-        if self.mode == "word":
-            tokens = sequence.translate(str.maketrans("", "", string.punctuation)).split()
-        else:
-            tokens = [char for char in sequence]
-
-        return sequence
+        pass
 
     def input_tensor(self, sequence):
         """
@@ -153,15 +80,4 @@ class TextVectorizer:
         Returns:
             vectorized_input (torch.LongTensor): Encoded sentence in form of a torch.Longtensor object.
         """
-        if self.mode == "word":
-            tokens = sequence.translate(str.maketrans("", "", string.punctuation)).split()
-        else:
-            tokens = [char for char in sequence]
-        vectorized_input = []
-        for token in tokens:
-            vectorized_input.append(self.vocab.get(token, len(self.vocab)))
-
-        # Convert to tensor
-        vectorized_input = torch.LongTensor(vectorized_input)
-
-        return vectorized_input 
+        pass

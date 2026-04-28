@@ -18,15 +18,7 @@ def detect_language(text):
     Returns:
         script (str): The dominant script
     """
-    # Filter out non-letter characters
-    valid_characters = [char for char in text if char.isalpha()]
-    
-    # Count Greek and English letters
-    greek_count = sum(1 for char in valid_characters if '\u0370' <= char <= '\u03FF' or '\u1F00' <= char <= '\u1FFF')
-    english_count = sum(1 for char in valid_characters if '\u0041' <= char <= '\u005A' or '\u0061' <= char <= '\u007A')
-    
-    script = "greek" if greek_count >= english_count else "latin"
-    return script
+    pass
 
 
 class G2G(AbstractProcessor):

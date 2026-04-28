@@ -41,10 +41,5 @@ class POSModel(nn.Module):
         Returns:
             dict: A dictionary containing the output tensors for each feature.
         """
-        
-        attention_mask = create_mask_from_length(text_len, text.shape[1])
-        bert_output = self._dp(self._bert_model(text, attention_mask=attention_mask)[0])
-
-        output_dict = {feat: self._linear_dict[feat](bert_output) for feat in self._linear_dict}
-        return output_dict
+        pass
 

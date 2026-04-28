@@ -42,10 +42,4 @@ class NERBERTModel(nn.Module):
         Returns:
             torch.Tensor: The output of the linear layer after applying dropout and BERT.
         """
-
-        # Create attention mask
-        attention_mask = create_mask_from_length(text_len, text.shape[1])
-
-        return self._output_linear(
-            self._dp(self._bert_model(text, attention_mask=attention_mask)[0])
-        )
+        pass

@@ -11,4 +11,4 @@ class GDriveDownloader(Downloader):
         }
 
     def download_processor(self, processor_name: str, target_path: str):
-        gdown.download(self.urls[processor_name], output=target_path, quiet=False)
+        pass

@@ -29,11 +29,11 @@ class Document:
         """
         Return the original text of the document
         """
-        return self._text
+        pass
 
     @text.setter
     def text(self, value):
-        self._text = value
+        pass
 
 
     @property
@@ -41,11 +41,11 @@ class Document:
         """
         A list of Tokens containing the tokens of the text as well as token level annotations
         """
-        return self._tokens
+        pass
 
     @tokens.setter
     def tokens(self, value):
-        self._tokens = value
+        pass
 
 
     @property
@@ -53,11 +53,11 @@ class Document:
         """
          A tensor of shape [1,mseq] containing the input ids created with the BERT tokenizer
         """
-        return self._input_ids
+        pass
 
     @input_ids.setter
     def input_ids(self, value):
-        self._input_ids = value
+        pass
 
 
     @property
@@ -65,29 +65,29 @@ class Document:
         """
         A tensor of shape [1,mseq] containing zeros at the positions of the input_ids tensor that map to subword tokens that are non first subword tokens
         """
-        return self._token_mask
+        pass
 
     @token_mask.setter
     def token_mask(self, value):
-        self._token_mask = value
+        pass
 
 
     @property
     def dataloader(self):
-        return self._dataloader
+        pass
 
     
     @dataloader.setter
     def dataloader(self, value):
-        self._dataloader = value
+        pass
 
     @property
     def subword2word(self):
         """
         A mapping for each subword to the word
         """
-        return self._subword2word
+        pass
 
     @subword2word.setter
     def subword2word(self, value):
-        self._subword2word = value
+        pass

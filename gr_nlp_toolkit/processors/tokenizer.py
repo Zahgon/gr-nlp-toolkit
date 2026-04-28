@@ -24,8 +24,7 @@ def strip_accents_and_lowercase(s: str) -> str:
     Returns:
         A new string with accents removed and converted to lowercase.
     """
-    return ''.join(c for c in unicodedata.normalize('NFD', s)
-                   if unicodedata.category(c) != 'Mn').lower()
+    pass
 
 
 def create_ids(text: str) -> List[int]:
@@ -38,7 +37,7 @@ def create_ids(text: str) -> List[int]:
     Returns:
         A list of token IDs.
     """
-    return tokenizer_greek.encode(text)
+    pass
 
 
 def create_text(ids: List[int]) -> List[int]:
@@ -51,7 +50,7 @@ def create_text(ids: List[int]) -> List[int]:
     Returns:
         A decoded string with special tokens skipped.
     """
-    return tokenizer_greek.decode(ids, skip_special_tokens=True)
+    pass
 
 
 def convert_to_tokens(input_ids: List[int]) -> List[str]:
@@ -64,7 +63,7 @@ def convert_to_tokens(input_ids: List[int]) -> List[str]:
     Returns:
         A list of token strings with special tokens skipped.
     """
-    return tokenizer_greek.convert_ids_to_tokens(input_ids, skip_special_tokens=True)
+    pass
 
 
 def remove_special_tokens(input_ids: List[int]) -> List[int]:
@@ -77,11 +76,7 @@ def remove_special_tokens(input_ids: List[int]) -> List[int]:
     Returns:
         A new list of token IDs with special tokens removed.
     """
-    input_ids_without_special_tokens = []
-    for input_id in input_ids:
-        if input_id not in tokenizer_greek.all_special_ids:
-            input_ids_without_special_tokens.append(input_id)
-    return input_ids_without_special_tokens
+    pass
 
 
 
@@ -99,39 +94,7 @@ def create_mask_and_tokens(input_tokens: List[str], input_ids: List[int]) -> Tup
         - A list of Token objects.
         - A dictionary mapping subword indices to word indices.
     """
-    mask = []
-    tokens = []
-    subword2word = {}
-
-    word = 0
-    # for each token
-    for j, input in enumerate(zip(input_tokens, input_ids), 1):
-        t = input[0]
-        i = input[1]
-        # it isn't a sub-word
-        if not t.startswith("##"):
-            # create a token object
-            tokenObj = Token([t])
-            tokenObj.ids.append(i)
-            tokens.append(tokenObj)
-            mask.append(True)
-            word = word + 1
-        else:
-
-            # add sub-words to token
-            tokenObj.subwords.append(t)
-            tokenObj.ids.append(i)
-            mask.append(False)
-        subword2word[j] = word
-
-    # create text
-    for token in tokens:
-        token.text = create_text(token.ids)
-
-    # Adding a 0-0 mapping to subword2word
-    subword2word[0] = 0
-
-    return mask, tokens, subword2word
+    pass
 
 
 def create_dataset_and_dataloader(input_ids) -> Tuple[Dataset, DataLoader]:
@@ -146,9 +109,7 @@ def create_dataset_and_dataloader(input_ids) -> Tuple[Dataset, DataLoader]:
         - A Dataset object.
         - A DataLoader object.
     """
-    dataset = DatasetImpl([input_ids])
-    dataloader = DataLoader(dataset)
-    return dataset, dataloader
+    pass
 
 
 
